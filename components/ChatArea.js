@@ -134,6 +134,12 @@ export default function ChatArea({
               >
                 {isUser ? (
                   <div className="whitespace-pre-wrap leading-relaxed text-[13px]">{msg.content}</div>
+                ) : isStreaming && isLastAssistant && !msg.content ? (
+                  <div className="flex items-center gap-2 py-1.5 px-1">
+                    <span className="w-2 h-2 rounded-full bg-cyan-400 animate-dot-1" />
+                    <span className="w-2 h-2 rounded-full bg-cyan-400 animate-dot-2" />
+                    <span className="w-2 h-2 rounded-full bg-cyan-400 animate-dot-3" />
+                  </div>
                 ) : (
                   <div className="prose prose-invert prose-neutral max-w-none text-[13px] leading-relaxed">
                     <ReactMarkdown
@@ -146,7 +152,7 @@ export default function ChatArea({
                     </ReactMarkdown>
 
                     {isStreaming && isLastAssistant && (
-                      <span className="inline-block w-1.5 h-3.5 ml-1 align-middle bg-white animate-pulse" />
+                      <span className="animate-cursor-glow" />
                     )}
                   </div>
                 )}
